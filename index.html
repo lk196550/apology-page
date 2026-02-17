@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>对不起宝宝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f8f8;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: #333;
+            margin-bottom: 4rem;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        button {
+            padding: 1rem 2rem;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        #forgive {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        #not-forgive {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>对不起宝宝</h1>
+    <div class="buttons">
+        <button id="forgive">原谅</button>
+        <button id="not-forgive">不原谅</button>
+    </div>
+    
+    <script>
+        const forgiveBtn = document.getElementById('forgive');
+        const notForgiveBtn = document.getElementById('not-forgive');
+        
+        // 初始按钮大小
+        let forgiveSize = 1.5;
+        let notForgiveSize = 1.5;
+        
+        notForgiveBtn.addEventListener('click', function() {
+            // 不原谅时的效果
+            forgiveSize += 0.2;
+            notForgiveSize -= 0.2;
+            
+            // 更新按钮大小
+            forgiveBtn.style.fontSize = `${forgiveSize}rem`;
+            notForgiveBtn.style.fontSize = `${notForgiveSize}rem`;
+            
+            // 确保按钮不会太小
+            if (notForgiveSize < 0.5) {
+                notForgiveSize = 0.5;
+            }
+        });
+        
+        forgiveBtn.addEventListener('click', function() {
+            // 点击原谅时跳转到下一页
+            window.location.href = 'success.html';
+        });
+    </script>
+</body>
+</html>
